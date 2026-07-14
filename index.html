@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code with Python | Basecamp → Summit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+  :root{
+    --pine-950:#0e1913;
+    --pine-900:#152a20;
+    --pine-800:#1e3a2a;
+    --forest-600:#3c6255;
+    --sage-500:#6f8f78;
+    --sage-300:#a8c2ab;
+    --mist-100:#eef3e8;
+    --cream:#f4f1e6;
+    --gold:#d3a75c;
+    --gold-soft:#e8cd94;
+    --sky-dawn:#cfe0d4;
+    --ink:#12211a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold-soft);color:var(--pine-950);}
+  h1,h2,h3,.disp{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- HERO 3D SCENE ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:640px;
+    overflow:hidden;
+    perspective:900px;
+    background:linear-gradient(180deg,#eaf2ea 0%,#cfe0d0 28%,#a9c4ab 52%,#5f8267 78%,#3c5a45 100%);
+  }
+  .hero-scene{
+    position:absolute; inset:0;
+    transform-style:preserve-3d;
+  }
+  .sun{
+    position:absolute; top:14%; left:50%;
+    width:120px; height:120px; margin-left:-60px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff6df, var(--gold) 60%, rgba(211,167,92,0) 72%);
+    box-shadow:0 0 90px 30px rgba(232,205,148,.55);
+    transform:translateZ(-120px);
+    animation:sunPulse 8s ease-in-out infinite;
+  }
+  @keyframes sunPulse{
+    0%,100%{opacity:.9; transform:translateZ(-120px) scale(1);}
+    50%{opacity:1; transform:translateZ(-120px) scale(1.05);}
+  }
+  .bird{
+    position:absolute; width:26px; height:14px; opacity:.55;
+    animation:flyAcross linear infinite;
+  }
+  .bird svg{width:100%;height:100%;display:block;}
+  @keyframes flyAcross{
+    from{transform:translate3d(-8vw,0,0);}
+    to{transform:translate3d(108vw,-6vh,0);}
+  }
+  .ridge{
+    position:absolute; bottom:0; left:-5%; width:110%;
+    transform-origin:bottom center;
+    will-change:transform;
+  }
+  .ridge svg{width:100%; display:block;}
+  .fog{
+    position:absolute; left:-10%; width:120%; height:16%;
+    background:linear-gradient(180deg, rgba(238,243,232,0) 0%, rgba(238,243,232,.75) 45%, rgba(238,243,232,0) 100%);
+    filter:blur(6px);
+    animation:driftFog 22s ease-in-out infinite;
+  }
+  @keyframes driftFog{
+    0%{transform:translateX(-3%);}
+    50%{transform:translateX(3%);}
+    100%{transform:translateX(-3%);}
+  }
+  .firefly{
+    position:absolute; width:5px; height:5px; border-radius:50%;
+    background:var(--gold-soft);
+    box-shadow:0 0 8px 3px rgba(232,205,148,.8);
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0); opacity:0;}
+    10%{opacity:.9;}
+    90%{opacity:.7;}
+    100%{transform:translateY(-40vh) translateX(20px); opacity:0;}
+  }
+  .hero-copy{
+    position:relative; z-index:5;
+    height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:0 24px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--pine-900);
+    background:rgba(244,241,230,.6);
+    padding:6px 14px; border-radius:100px;
+    border:1px solid rgba(30,58,42,.25);
+    margin-bottom:22px;
+  }
+  .hero-copy h1{
+    font-size:clamp(2.4rem,7vw,5rem);
+    font-weight:600;
+    line-height:1.02;
+    color:var(--pine-950);
+    margin:0 0 18px;
+    text-shadow:0 2px 30px rgba(255,255,255,.4);
+  }
+  .hero-copy h1 em{
+    font-style:italic; font-weight:500; color:var(--forest-600);
+  }
+  .hero-copy p{
+    max-width:560px; margin:0 auto 34px;
+    font-size:1.08rem; line-height:1.6;
+    color:var(--pine-900);
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--pine-950); color:var(--mist-100);
+    padding:14px 28px; border-radius:100px;
+    text-decoration:none; font-weight:600; font-size:.95rem;
+    border:1px solid var(--pine-950);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px); background:var(--forest-600); border-color:var(--forest-600);}
+  .scroll-cue{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    z-index:5; font-family:'JetBrains Mono',monospace; font-size:.72rem;
+    letter-spacing:.15em; color:var(--pine-950); opacity:.7;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .scroll-cue .line{width:1px; height:26px; background:var(--pine-950); animation:pulseLine 2s ease-in-out infinite;}
+  @keyframes pulseLine{0%,100%{opacity:.25;}50%{opacity:1;}}
+
+  /* ---------- LAYOUT ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    max-width:1320px; margin:0 auto;
+    padding:0 20px;
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  .trailnav{
+    position:sticky; top:0; align-self:start;
+    max-height:100vh; overflow-y:auto;
+    padding:34px 18px 34px 4px;
+    border-right:1px solid rgba(30,58,42,.12);
+  }
+  @media (max-width:900px){
+    .trailnav{position:static; max-height:none; border-right:none; border-bottom:1px solid rgba(30,58,42,.12); padding:24px 4px;}
+  }
+  .trailnav h3{
+    font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+    font-family:'JetBrains Mono',monospace; font-weight:500;
+    color:var(--sage-500); margin:0 0 16px 10px;
+  }
+  .trail-line{position:relative; padding-left:2px;}
+  .trail-item{
+    position:relative;
+    display:block;
+    padding:9px 10px 9px 26px;
+    font-size:.88rem; line-height:1.3;
+    text-decoration:none;
+    color:var(--pine-900);
+    border-radius:8px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .trail-item:hover{background:rgba(111,143,120,.12);}
+  .trail-item.active{color:var(--forest-600); font-weight:600; background:rgba(111,143,120,.16);}
+  .trail-item .marker{
+    position:absolute; left:6px; top:50%; transform:translateY(-50%);
+    width:8px; height:8px; border-radius:50%;
+    background:var(--sage-300); border:2px solid var(--cream);
+    box-shadow:0 0 0 1.5px var(--sage-500);
+  }
+  .trail-item.active .marker{background:var(--gold); box-shadow:0 0 0 1.5px var(--forest-600);}
+  .trail-line::before{
+    content:'';
+    position:absolute; left:10px; top:14px; bottom:14px; width:1.5px;
+    background:repeating-linear-gradient(180deg, var(--sage-300) 0 4px, transparent 4px 8px);
+  }
+
+  main{padding:46px 8px 100px;}
+  .intro-block{max-width:680px; margin:0 0 64px;}
+  .intro-block h2{font-size:1.9rem; margin:0 0 14px; color:var(--pine-950);}
+  .intro-block p{font-size:1rem; line-height:1.7; color:#2c3f33;}
+
+  .camp{
+    position:relative;
+    margin-bottom:54px;
+    padding:30px clamp(18px,4vw,40px) 34px;
+    background:linear-gradient(180deg,#ffffff, #fbfaf3);
+    border:1px solid rgba(30,58,42,.1);
+    border-radius:18px;
+    box-shadow:0 1px 2px rgba(20,40,28,.04), 0 18px 40px -28px rgba(20,40,28,.25);
+    scroll-margin-top:24px;
+  }
+  .camp-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:10px; flex-wrap:wrap;
+  }
+  .elev{
+    font-family:'JetBrains Mono',monospace; font-size:.78rem;
+    color:var(--gold); background:var(--pine-950);
+    padding:4px 10px; border-radius:100px; letter-spacing:.05em;
+    white-space:nowrap;
+  }
+  .camp h3{font-size:1.5rem; margin:0; color:var(--pine-950);}
+  .camp .lede{color:#3a4d40; line-height:1.75; font-size:.98rem; margin:14px 0 20px; max-width:78ch;}
+  .camp pre{
+    margin:0 0 20px; border-radius:12px !important; font-size:.86rem !important;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);
+  }
+  .qbox{
+    background:var(--pine-900); border-radius:12px; padding:6px 18px 4px;
+  }
+  .qbox summary{
+    cursor:pointer; color:var(--mist-100); font-weight:600; font-size:.86rem;
+    padding:10px 0; list-style:none; display:flex; align-items:center; gap:8px;
+  }
+  .qbox summary::-webkit-details-marker{display:none;}
+  .qbox summary::before{content:'▸'; color:var(--gold); transition:transform .2s ease;}
+  .qbox[open] summary::before{transform:rotate(90deg);}
+  .qlist{margin:0 0 4px; padding:0 0 14px;}
+  .qlist li{color:var(--sage-300); font-size:.88rem; line-height:1.6; margin-bottom:10px;}
+  .qlist .ans{color:var(--gold-soft); font-size:.83rem; display:block; margin-top:3px;}
+
+  footer{
+    text-align:center; padding:50px 20px 70px; color:var(--sage-500);
+    font-family:'JetBrains Mono',monospace; font-size:.8rem; letter-spacing:.04em;
+    border-top:1px solid rgba(30,58,42,.12);
+  }
+
+  code[class*="language-"], pre[class*="language-"]{font-family:'JetBrains Mono',monospace;}
+
+  .mobile-toggle{
+    display:none;
+  }
+  @media (max-width:900px){
+    .trailnav{max-height:52px; overflow:hidden; transition:max-height .3s ease;}
+    .trailnav.open{max-height:70vh; overflow-y:auto;}
+    .mobile-toggle{
+      display:flex; justify-content:space-between; align-items:center;
+      width:100%; background:none; border:none; padding:8px 10px;
+      font-family:'JetBrains Mono',monospace; font-size:.75rem; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--forest-600); cursor:pointer;
+    }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="hero-scene" id="heroScene">
+    <div class="sun"></div>
+    <div class="fog" style="top:38%; height:10%;"></div>
+    <div class="fog" style="top:58%; height:14%; animation-delay:-8s;"></div>
+    <!-- ridges back to front -->
+    <div class="ridge" data-depth="0.15" style="bottom:8%; opacity:.55; filter:blur(1px);">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#7c9a86" d="M0,180 L120,140 L260,190 L400,110 L560,170 L700,90 L860,160 L1020,120 L1180,175 L1320,130 L1440,170 L1440,320 L0,320 Z"/></svg>
+    </div>
+    <div class="ridge" data-depth="0.3" style="bottom:2%; opacity:.75;">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#5a7d63" d="M0,220 L140,160 L300,210 L480,130 L620,200 L780,120 L940,190 L1100,150 L1260,205 L1440,160 L1440,320 L0,320 Z"/></svg>
+    </div>
+    <div class="ridge" data-depth="0.5" style="bottom:-2%;">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#3f5f48" d="M0,260 L160,190 L340,250 L520,170 L700,240 L880,160 L1060,230 L1240,180 L1440,220 L1440,320 L0,320 Z"/></svg>
+    </div>
+    <div class="ridge" data-depth="0.8" style="bottom:-4%;">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#274733" d="M0,300 L200,240 L380,290 L560,220 L760,280 L960,210 L1160,270 L1360,230 L1440,260 L1440,320 L0,320 Z"/></svg>
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <span class="eyebrow">Base Camp → Summit</span>
+    <h1>Code with Python<br><em>ek trail ki tarah</em></h1>
+    <p>Basics se advanced tak — har topic ek waypoint hai. Example dekho, samjho, aur khud practice karo. Sath mein shaant pahaadi manzar, taaki seekhna bhi relax karne jaisa lage.</p>
+    <a href="#topics" class="btn">Trail shuru karo ↓</a>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<div class="layout">
+  <aside class="trailnav" id="trailnav">
+    <button class="mobile-toggle" id="navToggle">Topics <span>▾</span></button>
+    <h3>Trail Map</h3>
+    <nav class="trail-line" id="navList"></nav>
+  </aside>
+
+  <main>
+    <div class="intro-block" id="topics">
+      <span class="eyebrow" style="margin-bottom:14px;">Kaise use karein</span>
+      <h2>Ek waypoint, ek concept.</h2>
+      <p>Neeche har "camp" ek Python topic hai — chhoti si explanation, ek chalne wala example, aur do practice questions jinke jawab click karke reveal ho sakte hain. Upar se neeche, basic se advanced tak chalte jao — ya trail map se seedhe kisi bhi topic pe jump karo.</p>
+    </div>
+    <div id="camps"></div>
+  </main>
+</div>
+
+<footer>Code with Python — ek shaant trail jahan Python seekha jaata hai 🏔️</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+/* ============ CONTENT DATA ============ */
+const topics = [
+{
+  id:"intro", elev:"1,000m", title:"Introduction & Setup",
+  lede:"Python ek high-level, interpreted, general-purpose programming language hai — readable syntax, huge ecosystem, aur beginner-friendly hone ke liye jaani jaati hai. Code likhne ke liye bas ek file banao jisme extension <code>.py</code> ho, aur terminal se <code>python file.py</code> chala do. Python interpreter line-by-line code ko execute karta hai, isiliye debugging aasan hoti hai.",
+  code:`# hello.py
+print("Namaste, Python!")
+
+# version check
+import sys
+print(sys.version)`,
+  q:[
+    ["Python interpreted language hai ya compiled?", "Interpreted — code line-by-line run hota hai (though CPython internally bytecode compile karta hai)."],
+    ["Python file ka standard extension kya hai?", "<code>.py</code>"]
+  ]
+},
+{
+  id:"variables", elev:"1,150m", title:"Variables & Data Types",
+  lede:"Variable ek naam hai jo kisi value ko point karta hai — Python mein type declare karne ki zaroorat nahi (dynamic typing). Core data types hain: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, aur <code>None</code>. <code>type()</code> function se kisi bhi variable ka type check kar sakte ho.",
+  code:`name = "Aarav"        # str
+age = 24               # int
+height = 5.9           # float
+is_student = True      # bool
+address = None         # NoneType
+
+print(type(age))       # <class 'int'>`,
+  q:[
+    ["<code>x = 10</code> aur phir <code>x = \"hello\"</code> karne se error aayega?", "Nahi — Python dynamically typed hai, variable ka type value ke saath badal sakta hai."],
+    ["<code>None</code> kis liye use hota hai?", "'Koi value nahi hai' represent karne ke liye — ek placeholder for absence of value."]
+  ]
+},
+{
+  id:"operators", elev:"1,300m", title:"Operators",
+  lede:"Operators values pe operation perform karte hain: arithmetic (<code>+ - * / // % **</code>), comparison (<code>== != &gt; &lt;</code>), logical (<code>and or not</code>), aur assignment (<code>= += -=</code>). <code>//</code> floor division deta hai aur <code>**</code> power/exponent ke liye hai.",
+  code:`a, b = 17, 4
+print(a / b)    # 4.25  (true division)
+print(a // b)   # 4     (floor division)
+print(a % b)    # 1     (remainder)
+print(a ** 2)   # 289
+
+print(a > b and b > 0)   # True`,
+  q:[
+    ["<code>10 // 3</code> ka result kya hoga?", "3 — floor division decimal ko round-down kar deti hai."],
+    ["<code>and</code> aur <code>&&</code> mein se Python kaunsa use karta hai?", "<code>and</code> — Python mein <code>&&</code> nahi chalta."]
+  ]
+},
+{
+  id:"strings", elev:"1,450m", title:"Strings",
+  lede:"String characters ka immutable sequence hota hai. Indexing (<code>s[0]</code>), slicing (<code>s[1:4]</code>), aur ek bada set of built-in methods (<code>upper()</code>, <code>split()</code>, <code>strip()</code>, <code>replace()</code>) available hain. f-strings (<code>f\"{var}\"</code>) sabse readable formatting tareeka hai.",
+  code:`name = "Python"
+print(name[0])          # P
+print(name[-1])         # n
+print(name[1:4])        # yth
+print(name.upper())     # PYTHON
+
+age = 5
+print(f"{name} is {age} years old")`,
+  q:[
+    ["Strings mutable hote hain ya immutable?", "Immutable — ek baar banne ke baad string ko modify nahi kar sakte, sirf naya string bana sakte ho."],
+    ["<code>\"hello\"[1:4]</code> kya return karega?", "<code>'ell'</code> — index 1 se 3 tak (4 exclusive)."]
+  ]
+},
+{
+  id:"io", elev:"1,500m", title:"Input & Output",
+  lede:"<code>print()</code> se output screen pe dikhta hai, aur <code>input()</code> se user se text input liya jaata hai (hamesha string return karta hai, isiliye numbers ke liye <code>int()</code>/<code>float()</code> se convert karo).",
+  code:`name = input("Aapka naam? ")
+age = int(input("Aapki age? "))
+
+print(f"Namaste {name}, agle saal aap {age+1} ke honge.")`,
+  q:[
+    ["<code>input()</code> hamesha kis type ka data return karta hai?", "<code>str</code> (string) — number chahiye toh manually convert karna padta hai."],
+    ["Do print statements ko same line pe dikhane ke liye kya use karoge?", "<code>print(x, end=\" \")</code> — <code>end</code> parameter default newline replace kar deta hai."]
+  ]
+},
+{
+  id:"control", elev:"1,650m", title:"Control Flow — if / elif / else",
+  lede:"Conditions ke basis pe alag-alag code path choose karne ke liye <code>if</code>, <code>elif</code>, <code>else</code> use hote hain. Indentation (spaces) hi Python mein blocks define karta hai — curly braces nahi hote.",
+  code:`marks = 78
+
+if marks >= 90:
+    grade = "A"
+elif marks >= 75:
+    grade = "B"
+elif marks >= 60:
+    grade = "C"
+else:
+    grade = "F"
+
+print(grade)   # B`,
+  q:[
+    ["Python blocks kaise define karta hai?", "Indentation (whitespace) se — curly braces <code>{}</code> ki zaroorat nahi."],
+    ["<code>elif</code> kab use hota hai?", "Jab multiple conditions check karni ho ek ke baad ek, <code>if</code> aur <code>else</code> ke beech mein."]
+  ]
+},
+{
+  id:"loops", elev:"1,800m", title:"Loops — for & while",
+  lede:"<code>for</code> loop kisi sequence (list, string, range) par iterate karta hai; <code>while</code> loop tab tak chalta hai jab tak condition True rahe. <code>break</code> loop rok deta hai, <code>continue</code> current iteration skip kar agla start karta hai.",
+  code:`for i in range(5):
+    if i == 3:
+        continue
+    print(i)          # 0 1 2 4
+
+count = 0
+while count < 3:
+    print("chal raha hai")
+    count += 1`,
+  q:[
+    ["<code>break</code> aur <code>continue</code> mein kya farak hai?", "<code>break</code> poora loop khatam kar deta hai; <code>continue</code> sirf current iteration skip karke agli iteration pe jaata hai."],
+    ["<code>range(2, 10, 2)</code> kya values dega?", "2, 4, 6, 8 — start, stop(exclusive), step."]
+  ]
+},
+{
+  id:"lists", elev:"1,950m", title:"Lists",
+  lede:"List ek ordered, mutable collection hai jisme different types ke elements rakh sakte ho. Common operations: <code>append()</code>, <code>insert()</code>, <code>remove()</code>, <code>sort()</code>, slicing, aur nesting (list-in-list).",
+  code:`fruits = ["apple", "banana", "mango"]
+fruits.append("grape")
+fruits.remove("banana")
+fruits.sort()
+
+print(fruits)          # ['apple', 'grape', 'mango']
+print(fruits[1:])      # ['grape', 'mango']
+print(len(fruits))     # 3`,
+  q:[
+    ["List mutable hai — iska matlab kya hai?", "Banne ke baad bhi list ke elements ko change, add, ya remove kiya ja sakta hai."],
+    ["<code>fruits[-1]</code> kya return karega?", "List ka last element."]
+  ]
+},
+{
+  id:"tuples", elev:"2,050m", title:"Tuples",
+  lede:"Tuple bhi ordered collection hai lekin immutable — ek baar bana toh elements change nahi ho sakte. Fixed data (jaise coordinates) ke liye best hai, aur dictionary keys ke roop mein bhi use ho sakta hai (list nahi ho sakti).",
+  code:`point = (4, 5)
+x, y = point           # unpacking
+
+colors = ("red", "green", "blue")
+print(colors[0])       # red
+
+# colors[0] = "black"  # ❌ TypeError — immutable`,
+  q:[
+    ["Tuple aur list mein main difference kya hai?", "Tuple immutable hota hai, list mutable — tuple ke elements banne ke baad change nahi kiye ja sakte."],
+    ["Tuple banane ke liye kaunsa bracket use hota hai?", "Round brackets <code>()</code> — jaise <code>(1, 2, 3)</code>."]
+  ]
+},
+{
+  id:"sets", elev:"2,150m", title:"Sets",
+  lede:"Set ek unordered collection hai jisme sirf unique elements hote hain — duplicates automatically hat jaate hain. Mathematical operations jaise union (<code>|</code>), intersection (<code>&amp;</code>), aur difference (<code>-</code>) directly support karta hai.",
+  code:`a = {1, 2, 3, 3, 2}
+print(a)               # {1, 2, 3}
+
+b = {2, 3, 4}
+print(a | b)           # union {1,2,3,4}
+print(a & b)           # intersection {2,3}
+print(a - b)           # difference {1}`,
+  q:[
+    ["Set mein duplicate values allowed hain?", "Nahi — set automatically duplicates remove kar deta hai."],
+    ["Do sets ka common elements nikalne ke liye kaunsa operator use hoga?", "<code>&</code> (intersection)."]
+  ]
+},
+{
+  id:"dicts", elev:"2,250m", title:"Dictionaries",
+  lede:"Dictionary key-value pairs ka collection hai — fast lookup ke liye ideal. Keys unique aur immutable (string, number, tuple) hone chahiye. <code>.keys()</code>, <code>.values()</code>, <code>.items()</code> se iterate kar sakte ho.",
+  code:`student = {"name": "Riya", "age": 21, "city": "Pune"}
+
+print(student["name"])         # Riya
+student["age"] = 22            # update
+student["grade"] = "A"         # add new key
+
+for key, value in student.items():
+    print(key, "->", value)`,
+  q:[
+    ["Dictionary key kaun se data types ho sakte hain?", "Immutable types — string, number, ya tuple (list nahi, kyunki list mutable hai)."],
+    ["Kisi key ki value safely nikalne ka tareeka jo error na de agar key exist na kare?", "<code>dict.get(\"key\", default_value)</code>"]
+  ]
+},
+{
+  id:"comprehensions", elev:"2,380m", title:"Comprehensions",
+  lede:"Comprehensions ek line mein list/dict/set banane ka concise tareeka hai, loop aur condition dono ke saath. Yeh readable aur usually loop se fast bhi hote hain.",
+  code:`squares = [x**2 for x in range(6)]
+print(squares)          # [0,1,4,9,16,25]
+
+evens = [x for x in range(20) if x % 2 == 0]
+
+sq_dict = {x: x**2 for x in range(5)}
+
+unique_lens = {len(w) for w in ["hi","hello","yo"]}`,
+  q:[
+    ["List comprehension ka basic syntax kya hai?", "<code>[expression for item in iterable if condition]</code>"],
+    ["Comprehension use karne ka main faayda kya hai?", "Concise aur readable code — same result ke liye multi-line loop ki zaroorat nahi."]
+  ]
+},
+{
+  id:"functions", elev:"2,500m", title:"Functions",
+  lede:"Function reusable code block hota hai, <code>def</code> keyword se define hota hai. Parameters, default values, aur <code>return</code> statement support karta hai. Functions code ko organize aur DRY (Don't Repeat Yourself) rakhte hain.",
+  code:`def greet(name, greeting="Namaste"):
+    return f"{greeting}, {name}!"
+
+print(greet("Aarav"))               # Namaste, Aarav!
+print(greet("Riya", "Good morning"))# Good morning, Riya!
+
+def add(*numbers):
+    return sum(numbers)
+
+print(add(1,2,3,4))    # 10`,
+  q:[
+    ["Agar function mein <code>return</code> na ho, toh woh kya return karta hai?", "<code>None</code>"],
+    ["Default parameter value ka kya faayda hai?", "Function call karte waqt woh argument optional ho jaata hai."]
+  ]
+},
+{
+  id:"args-kwargs", elev:"2,600m", title:"*args & **kwargs",
+  lede:"<code>*args</code> se function mein unlimited positional arguments (as a tuple) pass kar sakte ho, aur <code>**kwargs</code> se unlimited keyword arguments (as a dict). Flexible functions banane ke liye zaroori concept hai.",
+  code:`def describe(*args, **kwargs):
+    print("args:", args)
+    print("kwargs:", kwargs)
+
+describe(1, 2, 3, city="Pune", age=21)
+# args: (1, 2, 3)
+# kwargs: {'city': 'Pune', 'age': 21}`,
+  q:[
+    ["<code>*args</code> function ke andar kis data type mein milta hai?", "Tuple."],
+    ["<code>**kwargs</code> function ke andar kis data type mein milta hai?", "Dictionary."]
+  ]
+},
+{
+  id:"lambda", elev:"2,700m", title:"Lambda, map, filter, reduce",
+  lede:"Lambda ek chhota anonymous function hai (<code>lambda args: expression</code>), jo aksar <code>map()</code>, <code>filter()</code>, aur <code>reduce()</code> ke saath use hota hai in-place transformations ke liye.",
+  code:`from functools import reduce
+
+nums = [1, 2, 3, 4, 5]
+
+squares = list(map(lambda x: x**2, nums))
+evens = list(filter(lambda x: x % 2 == 0, nums))
+total = reduce(lambda a, b: a + b, nums)
+
+print(squares, evens, total)`,
+  q:[
+    ["Lambda function ka naam hota hai?", "Nahi, yeh anonymous hota hai — direct <code>lambda</code> keyword se define hota hai, naam optional hai."],
+    ["<code>filter()</code> kya karta hai?", "Iterable mein se un elements ko rakhta hai jinke liye given function <code>True</code> return kare."]
+  ]
+},
+{
+  id:"modules", elev:"2,800m", title:"Modules & Packages",
+  lede:"Module ek <code>.py</code> file hai jisme reusable code hota hai; package modules ka folder hai (with <code>__init__.py</code>). <code>import</code> se apna ya built-in module use kar sakte ho — code ko organize karne ka main tareeka.",
+  code:`# mymath.py
+def square(x):
+    return x * x
+
+# main.py
+import mymath
+from mymath import square
+import math as m
+
+print(mymath.square(4))
+print(m.sqrt(16))`,
+  q:[
+    ["<code>import module as m</code> kyu use karte hain?", "Module ko chhote alias se refer karne ke liye, taaki baar-baar poora naam na likhna pade."],
+    ["Package aur module mein kya farak hai?", "Module ek single file hoti hai, package modules ka collection hota hai (folder with <code>__init__.py</code>)."]
+  ]
+},
+{
+  id:"files", elev:"2,900m", title:"File Handling",
+  lede:"<code>open()</code> se files read/write hoti hain — modes: <code>'r'</code> (read), <code>'w'</code> (write/overwrite), <code>'a'</code> (append). <code>with</code> statement use karna best practice hai, kyunki file automatically close ho jaati hai.",
+  code:`with open("notes.txt", "w") as f:
+    f.write("Pahaadon mein sukoon hai.\\n")
+
+with open("notes.txt", "r") as f:
+    content = f.read()
+    print(content)`,
+  q:[
+    ["File handling mein <code>with</code> statement kyu use karte hain?", "File automatically close ho jaati hai, chahe error aaye ya na aaye — resource leak nahi hota."],
+    ["<code>'a'</code> mode kya karta hai?", "File ke end mein content append karta hai, bina existing content ko overwrite kiye."]
+  ]
+},
+{
+  id:"exceptions", elev:"3,050m", title:"Exception Handling",
+  lede:"<code>try/except</code> se runtime errors ko gracefully handle karte hain, taaki program crash na ho. <code>finally</code> block hamesha run hota hai (cleanup ke liye), aur <code>raise</code> se custom exception throw kar sakte ho.",
+  code:`try:
+    num = int(input("Number daalo: "))
+    print(10 / num)
+except ValueError:
+    print("Yeh valid number nahi hai!")
+except ZeroDivisionError:
+    print("Zero se divide nahi kar sakte!")
+finally:
+    print("Process complete.")`,
+  q:[
+    ["<code>finally</code> block kab run hota hai?", "Hamesha — chahe exception aaye ya na aaye."],
+    ["Specific exception type catch karne ka kya faayda hai (generic <code>except:</code> ke bajaye)?", "Sirf expected errors handle hote hain; unexpected bugs silently chhupte nahi."]
+  ]
+},
+{
+  id:"oop-basics", elev:"3,200m", title:"OOP — Classes & Objects",
+  lede:"Class ek blueprint hai objects banane ke liye. <code>__init__</code> constructor hai jo object banate waqt run hota hai, <code>self</code> current instance ko refer karta hai. Object class ka ek actual instance hota hai.",
+  code:`class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+    def bark(self):
+        return f"{self.name} bol raha hai: Woof!"
+
+tommy = Dog("Tommy", "Labrador")
+print(tommy.bark())      # Tommy bol raha hai: Woof!`,
+  q:[
+    ["<code>self</code> kya represent karta hai?", "Class ke current instance (object) ko — usi se object ke apne attributes access hote hain."],
+    ["<code>__init__</code> method kab call hota hai?", "Jab bhi class se naya object banaya jaata hai (constructor)."]
+  ]
+},
+{
+  id:"oop-inheritance", elev:"3,320m", title:"OOP — Inheritance",
+  lede:"Inheritance se ek class (child) doosri class (parent) ke attributes aur methods reuse kar sakti hai. <code>super()</code> se parent class ke method/constructor ko call karte hain. Code reuse aur hierarchy banane ke liye zaroori hai.",
+  code:`class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "Kuch awaaz..."
+
+class Cat(Animal):
+    def speak(self):
+        return f"{self.name} kehti hai: Meow!"
+
+c = Cat("Kitty")
+print(c.speak())    # Kitty kehti hai: Meow!`,
+  q:[
+    ["<code>super()</code> ka use kab hota hai?", "Jab child class parent class ke constructor ya method ko call/extend karna chahe."],
+    ["Agar child class parent ka method redefine kare, use kya kehte hain?", "Method overriding."]
+  ]
+},
+{
+  id:"oop-poly", elev:"3,420m", title:"OOP — Polymorphism & Encapsulation",
+  lede:"Polymorphism ka matlab hai ek hi interface (method name) alag classes mein alag behavior de. Encapsulation se data ko class ke andar restrict karte hain — <code>_protected</code> aur <code>__private</code> naming conventions se access control signal karte hain.",
+  code:`class Shape:
+    def area(self): pass
+
+class Square(Shape):
+    def __init__(self, s): self.s = s
+    def area(self): return self.s ** 2
+
+class Circle(Shape):
+    def __init__(self, r): self.r = r
+    def area(self): return 3.14 * self.r ** 2
+
+for shape in [Square(4), Circle(3)]:
+    print(shape.area())     # same method call, different result`,
+  q:[
+    ["Polymorphism ka core idea kya hai?", "Ek hi method name/interface, lekin alag classes mein alag implementation/behavior."],
+    ["Python mein 'private' attribute banane ke liye kya prefix use karte hain?", "Double underscore <code>__attribute</code> (name mangling ho jaata hai)."]
+  ]
+},
+{
+  id:"iterators", elev:"3,550m", title:"Iterators & Generators",
+  lede:"Iterator woh object hai jiske paas <code>__next__</code> method ho. Generator functions <code>yield</code> use karte hain aur values ek-ek karke produce karte hain — poori list memory mein load nahi hoti, isiliye bade data ke liye memory-efficient hai.",
+  code:`def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+for num in countdown(3):
+    print(num)     # 3 2 1
+
+gen = countdown(2)
+print(next(gen))   # 2
+print(next(gen))   # 1`,
+  q:[
+    ["Generator normal function se kaise alag hai?", "<code>yield</code> use karta hai aur values one-at-a-time deta hai, poori list return nahi karta — lazy evaluation."],
+    ["Generator ka main faayda kya hai large data ke saath?", "Memory-efficient hai kyunki sab kuch ek saath memory mein store nahi hota."]
+  ]
+},
+{
+  id:"decorators", elev:"3,650m", title:"Decorators",
+  lede:"Decorator ek function hai jo doosre function ko wrap karke uska behavior modify karta hai, bina original function ka code change kiye. <code>@decorator_name</code> syntax se apply hota hai — logging, timing, access-control jaise cross-cutting cases mein common hai.",
+  code:`def log_call(func):
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+@log_call
+def add(a, b):
+    return a + b
+
+print(add(3, 4))
+# Calling add
+# 7`,
+  q:[
+    ["<code>@decorator</code> syntax asal mein kya karta hai?", "<code>function = decorator(function)</code> ka shortcut hai."],
+    ["Decorators kis tarah ke use-cases mein common hain?", "Logging, timing measurement, authentication/access-control, caching."]
+  ]
+},
+{
+  id:"context", elev:"3,750m", title:"Context Managers (with)",
+  lede:"Context manager <code>__enter__</code> aur <code>__exit__</code> methods define karta hai, aur <code>with</code> statement ke saath resource (file, connection, lock) ko safely acquire/release karta hai — cleanup guaranteed hota hai.",
+  code:`class Timer:
+    def __enter__(self):
+        import time
+        self.start = time.time()
+        return self
+    def __exit__(self, *args):
+        import time
+        print("Time:", time.time() - self.start)
+
+with Timer():
+    total = sum(range(1000000))`,
+  q:[
+    ["Context manager banane ke liye kaunse do methods define karne padte hain?", "<code>__enter__</code> aur <code>__exit__</code>"],
+    ["<code>with</code> statement ka file handling mein kya faayda hai?", "File automatically close ho jaati hai, chahe block ke andar error aaye ya na aaye."]
+  ]
+},
+{
+  id:"regex", elev:"3,850m", title:"Regular Expressions",
+  lede:"<code>re</code> module se pattern-matching aur text-processing hoti hai — <code>match()</code>, <code>search()</code>, <code>findall()</code>, <code>sub()</code> common functions hain. Emails, phone numbers, ya kisi bhi structured text pattern ko validate/extract karne ke liye useful hai.",
+  code:`import re
+
+text = "Contact: aarav@mail.com, riya@test.in"
+emails = re.findall(r"[\\w.]+@[\\w.]+", text)
+print(emails)   # ['aarav@mail.com', 'riya@test.in']
+
+cleaned = re.sub(r"\\s+", " ", "too    many   spaces")
+print(cleaned)  # too many spaces`,
+  q:[
+    ["<code>re.findall()</code> kya return karta hai?", "String mein pattern ke saare non-overlapping matches ki list."],
+    ["<code>re.sub()</code> ka use kya hai?", "Pattern ko match karke kisi doosre text se replace karna."]
+  ]
+},
+{
+  id:"concurrency", elev:"3,950m", title:"Multithreading & Multiprocessing",
+  lede:"<code>threading</code> module I/O-bound tasks (jaise file/network wait) ke liye concurrency deta hai, lekin GIL (Global Interpreter Lock) ki wajah se true parallel CPU work nahi karta. CPU-bound tasks ke liye <code>multiprocessing</code> use karo, jo separate processes chalata hai.",
+  code:`import threading
+
+def worker(n):
+    print(f"Worker {n} chal raha hai")
+
+threads = [threading.Thread(target=worker, args=(i,)) for i in range(3)]
+for t in threads: t.start()
+for t in threads: t.join()`,
+  q:[
+    ["GIL ka full form aur kaam kya hai?", "Global Interpreter Lock — ek time pe sirf ek thread Python bytecode execute kar sakta hai."],
+    ["CPU-heavy computation ke liye threading ya multiprocessing behtar hai?", "Multiprocessing — kyunki GIL ko bypass karke true parallelism deta hai."]
+  ]
+},
+{
+  id:"stdlib", elev:"4,050m", title:"Standard Library Highlights",
+  lede:"Python 'batteries included' aata hai — <code>datetime</code> (dates/time), <code>math</code> (mathematical functions), <code>random</code> (randomness), <code>os</code> (file system/OS interaction), aur <code>json</code> (data serialization) sabse zyada use hone wale modules hain.",
+  code:`import datetime, random, json
+
+print(datetime.date.today())
+print(random.choice(["chai", "coffee"]))
+
+data = {"trail": "Basecamp", "elevation": 4050}
+text = json.dumps(data)
+print(text)`,
+  q:[
+    ["JSON string ko Python dict mein convert karne ke liye kaunsa function use hoga?", "<code>json.loads()</code>"],
+    ["Random integer between 1 aur 10 (dono inclusive) generate karne ke liye kya use karoge?", "<code>random.randint(1, 10)</code>"]
+  ]
+},
+{
+  id:"advanced", elev:"4,200m", title:"Advanced — Type Hints, Walrus & More",
+  lede:"Type hints (<code>def f(x: int) -> str:</code>) code ko readable aur tool-friendly banate hain (runtime enforce nahi hote). Walrus operator (<code>:=</code>) assignment aur expression ek saath karta hai. Metaclasses aur <code>__slots__</code> jaise concepts tab kaam aate hain jab class-creation behavior ya memory ko fine-tune karna ho.",
+  code:`def add(a: int, b: int) -> int:
+    return a + b
+
+data = [1, 2, 3, 4, 5]
+if (n := len(data)) > 3:
+    print(f"List mein {n} items hain")
+
+class Point:
+    __slots__ = ("x", "y")   # memory-efficient, fixed attributes
+    def __init__(self, x, y):
+        self.x, self.y = x, y`,
+  q:[
+    ["Walrus operator (<code>:=</code>) kya karta hai?", "Ek expression ke andar hi value assign aur use karne deta hai, extra line ki zaroorat nahi."],
+    ["<code>__slots__</code> use karne ka faayda kya hai?", "Object ka memory footprint kam karta hai kyunki har instance ke liye <code>__dict__</code> nahi banta."]
+  ]
+},
+];
+
+/* ============ RENDER ============ */
+const navList = document.getElementById('navList');
+const campsEl = document.getElementById('camps');
+
+topics.forEach((t, i) => {
+  const a = document.createElement('a');
+  a.href = `#${t.id}`;
+  a.className = 'trail-item';
+  a.dataset.target = t.id;
+  a.innerHTML = `<span class="marker"></span>${String(i+1).padStart(2,'0')} · ${t.title}`;
+  navList.appendChild(a);
+
+  const camp = document.createElement('section');
+  camp.className = 'camp';
+  camp.id = t.id;
+  camp.innerHTML = `
+    <div class="camp-head">
+      <span class="elev">⛰ ${t.elev}</span>
+      <h3>${t.title}</h3>
+    </div>
+    <p class="lede">${t.lede}</p>
+    <pre><code class="language-python">${t.code.replace(/</g,'&lt;')}</code></pre>
+    <details class="qbox">
+      <summary>Practice questions (${t.q.length})</summary>
+      <ol class="qlist">
+        ${t.q.map(([q,ans]) => `<li>${q}<details><summary style="display:inline;color:var(--gold);cursor:pointer;font-size:.8rem;">jawab dekho</summary><span class="ans">${ans}</span></details></li>`).join('')}
+      </ol>
+    </details>
+  `;
+  campsEl.appendChild(camp);
+});
+
+Prism.highlightAll();
+
+/* ============ SCROLLSPY ============ */
+const navItems = document.querySelectorAll('.trail-item');
+const sections = topics.map(t => document.getElementById(t.id));
+function updateActive(){
+  let current = sections[0];
+  const y = window.scrollY + 140;
+  sections.forEach(s => { if (s.offsetTop <= y) current = s; });
+  navItems.forEach(item => item.classList.toggle('active', item.dataset.target === current.id));
+}
+document.addEventListener('scroll', updateActive, { passive:true });
+updateActive();
+
+/* ============ MOBILE NAV TOGGLE ============ */
+const navToggle = document.getElementById('navToggle');
+const trailnav = document.getElementById('trailnav');
+navToggle && navToggle.addEventListener('click', () => trailnav.classList.toggle('open'));
+
+/* ============ HERO PARALLAX (3D tilt on scroll + mouse) ============ */
+const ridges = document.querySelectorAll('.ridge');
+const hero = document.getElementById('hero');
+function parallax(px, py){
+  ridges.forEach(r => {
+    const depth = parseFloat(r.dataset.depth);
+    const tx = px * depth * 18;
+    const ty = py * depth * 10;
+    r.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1.06)`;
+  });
+}
+window.addEventListener('mousemove', (e) => {
+  const px = (e.clientX / window.innerWidth - 0.5);
+  const py = (e.clientY / window.innerHeight - 0.5);
+  parallax(px, py);
+});
+window.addEventListener('scroll', () => {
+  const s = Math.min(window.scrollY / 700, 1);
+  ridges.forEach((r,i) => {
+    const depth = parseFloat(r.dataset.depth);
+    r.style.transform = `translate3d(0, ${s * depth * 60}px, 0) scale(${1 + s*0.08})`;
+  });
+  hero.style.opacity = 1 - s*0.6;
+}, { passive:true });
+
+/* ============ BIRDS ============ */
+const scene = document.getElementById('heroScene');
+function spawnBird(){
+  const bird = document.createElement('div');
+  bird.className = 'bird';
+  bird.style.top = (10 + Math.random()*25) + '%';
+  bird.style.animationDuration = (14 + Math.random()*10) + 's';
+  bird.innerHTML = `<svg viewBox="0 0 24 12"><path d="M0 6 Q6 0 12 6 Q18 0 24 6" stroke="#16281c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+  scene.appendChild(bird);
+  setTimeout(() => bird.remove(), 25000);
+}
+for(let i=0;i<3;i++) setTimeout(spawnBird, i*3000);
+setInterval(spawnBird, 9000);
+
+/* ============ FIREFLIES ============ */
+for(let i=0;i<18;i++){
+  const f = document.createElement('div');
+  f.className = 'firefly';
+  f.style.left = Math.random()*100 + '%';
+  f.style.bottom = (Math.random()*30) + '%';
+  f.style.animationDuration = (6 + Math.random()*8) + 's';
+  f.style.animationDelay = (Math.random()*8) + 's';
+  scene.appendChild(f);
+}
+</script>
+</body>
+</html>
